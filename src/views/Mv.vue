@@ -136,7 +136,9 @@ const pageNums = computed(() => {
 })
 
 function onFilter(patch) {
-  Object.assign({ area, type, order }, patch)
+  if (patch.area !== undefined) area.value = patch.area
+  if (patch.type !== undefined) type.value = patch.type
+  if (patch.order !== undefined) order.value = patch.order
   page.value = 1
   loadList()
 }
