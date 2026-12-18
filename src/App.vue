@@ -105,11 +105,10 @@
             <i class="iconfont icon-yinfu"></i>
             <span>最新音乐</span>
           </router-link>
-          <!-- 最新MV 先当装饰，点了不跳转 -->
-          <div class="menu-item decorative">
+          <router-link to="/mv" class="menu-item">
             <i class="iconfont icon-shipin"></i>
             <span>最新MV</span>
-          </div>
+          </router-link>
 
           <!-- 登录后显示该用户创建的歌单 -->
           <div class="my-playlists" v-if="user.playlists.length">
@@ -521,10 +520,6 @@ onUnmounted(() => {
 /* 未登录不是菜单项，永远不参与高亮 */
 .user-item {
   color: #333;
-}
-/* 最新MV 只是装饰，不显示手型光标 */
-.menu-item.decorative {
-  cursor: default;
 }
 /* 登录后的用户信息 */
 .user-card {

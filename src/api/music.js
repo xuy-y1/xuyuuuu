@@ -129,3 +129,31 @@ export async function getHomeBanners() {
     url: item.url || '',
   }))
 }
+
+// ---------- MV ----------
+
+// 最新 MV（支持按地区筛选）
+export async function getNewMvs({ area = '', limit = 30 } = {}) {
+  const { data } = await api.get('/mv/first', { params: { area, limit, total: true } })
+  return data.data || []
+}
+
+// 全部 MV（支持分类筛选 + 分页）
+export async function getAllMvs({
+  area = '全部',
+  type = '全部',
+  order = '上升最快',
+  limit = 30,
+  offset = 0,
+} = {}) {
+  const { data } = await api.get('/mv/all', {
+    params: { area, type, order, limit, offset },
+  })
+  return { list: data.data || [], total: data.count || 0 }
+}
+
+// MV 播放地址
+export async function getMvUrl(id, r = 1080) {
+  const { data } = await api.get('/mv/url', { params: { id, r } })
+  return data.data?.url || ''
+}
