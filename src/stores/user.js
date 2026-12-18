@@ -1,8 +1,9 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import axios from 'axios'
+import { api } from '@/api/music'
 
-// 登录状态：输入网易云 UID，通过 /api/netease 代理拉用户歌单
+// 登录状态：输入网易云 UID，调用 /user/playlist 接口拉用户歌单
+// dev 环境走 vite 代理 → localhost:3000，prod 环境直连 Railway 后端
 export const useUserStore = defineStore('user', () => {
   const uid = ref('')
   const profile = ref(null)
@@ -20,8 +21,7 @@ export const useUserStore = defineStore('user', () => {
     loading.value = true
     error.value = ''
     try {
-      // 用 axios 请求代理接口：uid 作为参数传给接口（GET 请求用 params 传参）
-      const { data } = await axios.get('/api/netease/user/playlist', {
+      const { data } = await api.get('/user/playlist', {
         params: { uid: id, limit: 100, offset: 0 },
         timeout: 10000,
       })

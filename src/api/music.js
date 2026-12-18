@@ -11,6 +11,8 @@ const api = axios.create({
   timeout: 15000,
 })
 
+export { api }
+
 // 网易云图片地址压缩成指定尺寸，避免加载大图
 export function cover(url, size = 300) {
   if (!url) return ''
