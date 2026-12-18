@@ -1,0 +1,156 @@
+/* 主题：红色（默认）/ 浅色 / 深色，通过 html[data-theme] 切换 */
+:root {
+  --primary: #d94440;
+  --header-bg: #d94440;
+  --header-text: #ffffff;
+  --aside-bg: #f5f5f5;
+  --main-bg: #ffffff;
+  --player-bg: #ffffff;
+  --text-main: #333333;
+  --text-sub: #666666;
+  --text-weak: #999999;
+  --line: #f0f0f0;
+  --hover-bg: #f2f2f2;
+}
+
+html[data-theme='light'] {
+  --header-bg: #f7f7f7;
+  --header-text: #444444;
+  --aside-bg: #fafafa;
+}
+
+html[data-theme='dark'] {
+  --header-bg: #2b2b2b;
+  --header-text: #dddddd;
+  --aside-bg: #232323;
+  --main-bg: #1c1c1c;
+  --player-bg: #232323;
+  --text-main: #dcdcdc;
+  --text-sub: #ababab;
+  --text-weak: #8a8a8a;
+  --line: #333333;
+  --hover-bg: #2b2b2b;
+}
+
+body {
+  margin: 0;
+  color: var(--text-main);
+  background: var(--main-bg);
+}
+
+/* 头部 / 侧栏 / 内容区 / 播放条跟随主题 */
+.header {
+  background-color: var(--header-bg) !important;
+  color: var(--header-text) !important;
+}
+.aside {
+  background-color: var(--aside-bg) !important;
+}
+.main {
+  background-color: var(--main-bg) !important;
+  color: var(--text-main) !important;
+}
+.player-bar {
+  background: var(--player-bg) !important;
+  color: var(--text-main) !important;
+}
+
+/* 深色下把白底、深字换成浅字 */
+html[data-theme='dark'] .main .card-name,
+html[data-theme='dark'] .main .title,
+html[data-theme='dark'] .main .song-name,
+html[data-theme='dark'] .main .song-singer,
+html[data-theme='dark'] .main .col-artist,
+html[data-theme='dark'] .main .col-album,
+html[data-theme='dark'] .main .col-time,
+html[data-theme='dark'] .main .comment-title,
+html[data-theme='dark'] .main .banner-title,
+html[data-theme='dark'] .main .banner-desc,
+html[data-theme='dark'] .main .lyric-line,
+html[data-theme='dark'] .main .text,
+html[data-theme='dark'] .main .meta,
+html[data-theme='dark'] .main .bar-tab,
+html[data-theme='dark'] .main h4,
+html[data-theme='dark'] .main h2,
+html[data-theme='dark'] .main h3 {
+  color: var(--text-main) !important;
+}
+html[data-theme='dark'] .main .song-row:nth-child(even),
+html[data-theme='dark'] .main .song-item:hover,
+html[data-theme='dark'] .main .song-row:hover {
+  background: var(--hover-bg) !important;
+}
+html[data-theme='dark'] .main .song-head,
+html[data-theme='dark'] .main .list-bar,
+html[data-theme='dark'] .main .comment-item,
+html[data-theme='dark'] .main .comment-title {
+  border-color: var(--line) !important;
+}
+html[data-theme='dark'] .main input {
+  background: #262626 !important;
+  border-color: #3a3a3a !important;
+  color: #ddd !important;
+}
+html[data-theme='dark'] .aside .menu-item {
+  color: #c8c8c8;
+}
+html[data-theme='dark'] .player-bar .song-title {
+  color: #e6e6e6 !important;
+}
+html[data-theme='dark'] .player-bar .song-singer,
+html[data-theme='dark'] .player-bar .time {
+  color: #9a9a9a !important;
+}
+
+/* 滚动条跟随主题 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfcfcf;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b3b3b3;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #4d4d4d;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: #6b6b6b;
+  background-clip: content-box;
+}
+html[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #1c1c1c;
+}
+/* Firefox */
+html[data-theme='dark'] * {
+  scrollbar-color: #4d4d4d #1c1c1c;
+  scrollbar-width: thin;
+}
+
+/* 深色下轮播左右按钮也换成深色底 */
+html[data-theme='dark'] .swiper-button-next,
+html[data-theme='dark'] .swiper-button-prev {
+  background: rgba(60, 60, 60, 0.85) !important;
+  color: #ddd !important;
+}
+html[data-theme='dark'] .swiper-pagination-bullet {
+  background: #555 !important;
+}
+html[data-theme='dark'] .swiper-pagination-bullet-active {
+  background: #d94440 !important;
+}
