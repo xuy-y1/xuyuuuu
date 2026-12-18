@@ -1,8 +1,13 @@
 import axios from 'axios'
 
-// 统一的音乐接口请求（走 vite 代理到本地 NeteaseCloudMusicApi）
+// 生产环境（GitHub Pages）直连 Railway 后端，本地 dev 走 vite 代理
+const API_BASE =
+  import.meta.env.PROD
+    ? 'https://netease-api-production-f3c031e9.up.railway.app'
+    : '/api/music'
+
 const api = axios.create({
-  baseURL: '/api/music',
+  baseURL: API_BASE,
   timeout: 15000,
 })
 
