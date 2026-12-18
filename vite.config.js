@@ -6,6 +6,8 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages 部署到 /xuyuuuu/ 子路径
+  base: process.env.NODE_ENV === 'production' ? '/xuyuuuu/' : '/',
   plugins: [
     vue(),
     vueDevTools(),

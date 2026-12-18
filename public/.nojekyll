@@ -1,0 +1,2 @@
+/*  GitHub Pages SPA 回退：所有请求都返回 index.html  */
+/*  仅 GitHub Pages 生效，本地 dev 不受影响           */
