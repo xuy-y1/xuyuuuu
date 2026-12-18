@@ -30,6 +30,7 @@
                 :key="index"
                 class="lyric-line"
                 :class="{ active: index === activeLine }"
+                @click="seekTo(line.time)"
               >
                 {{ line.text }}
               </p>
@@ -166,6 +167,12 @@ watch(activeLine, async (index) => {
     behavior: 'smooth',
   })
 })
+
+// 点击歌词跳转到对应时间
+function seekTo(time) {
+  player.seek(time)
+  if (!player.isPlaying) player.toggle()
+}
 
 // ---------- 评论 ----------
 const hotComments = ref([])
@@ -335,7 +342,14 @@ watch(
   margin: 0;
   font-size: 14px;
   color: #9b9b9b;
+  cursor: pointer;
   transition: color 0.2s;
+}
+.lyric-line:hover {
+  color: #666;
+}
+.lyric-line.active:hover {
+  color: #d94440;
 }
 .lyric-line.active {
   color: #d94440;

@@ -159,6 +159,15 @@ export const usePlayerStore = defineStore('player', () => {
     mode.value = mode.value === 'list' ? 'single' : 'list'
   }
 
+  // 跳转到指定秒数（歌词点击用）
+  function seek(seconds) {
+    const el = document.querySelector('audio')
+    if (el) {
+      el.currentTime = seconds
+      currentTime.value = seconds
+    }
+  }
+
   return {
     queue,
     currentIndex,
@@ -181,5 +190,6 @@ export const usePlayerStore = defineStore('player', () => {
     prev,
     setVolume,
     toggleMode,
+    seek,
   }
 })

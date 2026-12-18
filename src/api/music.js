@@ -139,6 +139,7 @@ export async function getNewMvs({ area = '', limit = 30 } = {}) {
 }
 
 // 全部 MV（支持分类筛选 + 分页）
+// 注意：mv/all 是 POST 接口，参数放 body 里
 export async function getAllMvs({
   area = '全部',
   type = '全部',
@@ -146,7 +147,7 @@ export async function getAllMvs({
   limit = 30,
   offset = 0,
 } = {}) {
-  const { data } = await api.get('/mv/all', {
+  const { data } = await api.post('/mv/all', null, {
     params: { area, type, order, limit, offset },
   })
   return { list: data.data || [], total: data.count || 0 }

@@ -319,6 +319,12 @@ function formatTime(sec) {
   width: 220px;
   flex: none;
   cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.song-info:hover {
+  background: rgba(0, 0, 0, 0.08);
 }
 .song-info:hover .song-title {
   color: #d94440;

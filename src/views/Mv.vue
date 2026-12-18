@@ -43,7 +43,7 @@
     <div v-else class="mv-grid">
       <div class="mv-card" v-for="item in list" :key="item.id" @click="playMv(item)">
         <div class="cover-wrap">
-          <img :src="item.cover || item.imgurl || ''" :alt="item.name" loading="lazy">
+          <img :src="coverHD(item.cover || item.imgurl)" :alt="item.name" loading="lazy">
           <div class="play-mask">
             <svg viewBox="0 0 24 24" width="40" height="40">
               <path d="M8 5v14l11-7z" fill="#fff" />
@@ -87,6 +87,12 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { getAllMvs, getMvUrl } from '@/api/music'
+
+// 高清封面：网易云图片 URL 加 ?param=宽x高
+function coverHD(url, size = 400) {
+  if (!url) return ''
+  return `${url.split('?')[0]}?param=${size}y${size}`
+}
 
 // 筛选选项
 const areaOptions = ['全部', '内地', '港台', '欧美', '日本', '韩国']
